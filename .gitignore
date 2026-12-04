@@ -1,0 +1,36 @@
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Credentials / secret material
+credentials/
+*.pem
+*.key
+*.p12
+
+# Python virtual environments
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Build output
+dist/
+target/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Local storage / media files
+market-briefings-storage/
+
+# OAuth and access tokens
+**/.access-token
+**/google-refresh-token.txt
+

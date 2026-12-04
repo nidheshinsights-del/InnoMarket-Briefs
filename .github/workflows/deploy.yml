@@ -1,0 +1,159 @@
+name: Deploy to production
+
+# Every push to main ships to production.
+# Can also be run manually from the Actions tab (workflow_dispatch).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# GitHub Actions authenticates to AWS with short-lived OIDC credentials
+# (no long-lived AWS keys are stored anywhere).
+permissions:
+  id-token: write
+  contents: read
+
+# Never let two deploys run at the same time.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  AMPLIFY_APP_ID: dblw79jpo73iu
+  ARTIFACT_BUCKET: innomarket-briefings-lambda-artifacts-649396818641-us-east-1-an
+  LAMBDA_FUNCTION: market-briefings-backend
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Frontend app  -> Amplify branch "main"
+  # Checkout SPA  -> Amplify branch "checkout"
+  # ---------------------------------------------------------------------------
+  spa:
+    name: Deploy ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: frontend
+            amplify_branch: main
+          - app: checkout
+            amplify_branch: checkout
+    env:
+      # Build-time variables (baked into the JS bundle). Populated from
+      # repository Variables -> Settings > Secrets and variables > Actions.
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+      VITE_CHECKOUT_BASE_URL: ${{ vars.VITE_CHECKOUT_BASE_URL }}
+      VITE_COGNITO_USER_POOL_ID: ${{ vars.VITE_COGNITO_USER_POOL_ID }}
+      VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
+      VITE_PROFILE_PICTURE_ADAPTER: ${{ vars.VITE_PROFILE_PICTURE_ADAPTER }}
+      VITE_APP_BASE_URL: ${{ vars.VITE_APP_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.app }}
+        run: npm ci
+
+      - name: Build
+        working-directory: ${{ matrix.app }}
+        run: npm run build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Package build output
+        working-directory: ${{ matrix.app }}/dist
+        run: zip -qr "${RUNNER_TEMP}/${{ matrix.app }}.zip" .
+
+      - name: Deploy to Amplify (${{ matrix.amplify_branch }})
+        run: |
+          set -euo pipefail
+
+          OUT=$(aws amplify create-deployment \
+            --app-id "$AMPLIFY_APP_ID" \
+            --branch-name "${{ matrix.amplify_branch }}" \
+            --output json)
+          JOB_ID=$(echo "$OUT" | jq -r '.jobId')
+          UPLOAD_URL=$(echo "$OUT" | jq -r '.zipUploadUrl')
+
+          curl -sS --fail -X PUT \
+            -H "Content-Type: application/zip" \
+            --upload-file "${RUNNER_TEMP}/${{ matrix.app }}.zip" \
+            "$UPLOAD_URL"
+
+          aws amplify start-deployment \
+            --app-id "$AMPLIFY_APP_ID" \
+            --branch-name "${{ matrix.amplify_branch }}" \
+            --job-id "$JOB_ID" >/dev/null
+
+          # Poll until the deploy finishes (Amplify handles CDN invalidation).
+          for _ in $(seq 1 40); do
+            STATUS=$(aws amplify get-job \
+              --app-id "$AMPLIFY_APP_ID" \
+              --branch-name "${{ matrix.amplify_branch }}" \
+              --job-id "$JOB_ID" \
+              --query 'job.summary.status' --output text)
+            echo "Amplify job status: $STATUS"
+            case "$STATUS" in
+              SUCCEED) exit 0 ;;
+              FAILED|CANCELLED) echo "Deployment failed"; exit 1 ;;
+            esac
+            sleep 15
+          done
+
+          echo "Timed out waiting for Amplify deployment"
+          exit 1
+
+  # ---------------------------------------------------------------------------
+  # Backend (Spring Boot) -> Lambda
+  # ---------------------------------------------------------------------------
+  backend:
+    name: Deploy backend (Lambda)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build JAR
+        working-directory: backend
+        run: ./mvnw -B -DskipTests package
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload and update Lambda
+        run: |
+          set -euo pipefail
+
+          # Shaded JAR produced by maven-shade-plugin (ignores the -original jar).
+          JAR=$(ls backend/target/market-briefings-backend-*.jar | grep -v original | head -1)
+          KEY="deploy/market-briefings-backend-${GITHUB_SHA}.jar"
+
+          aws s3 cp "$JAR" "s3://${ARTIFACT_BUCKET}/${KEY}"
+
+          aws lambda update-function-code \
+            --function-name "$LAMBDA_FUNCTION" \
+            --s3-bucket "$ARTIFACT_BUCKET" \
+            --s3-key "$KEY" >/dev/null
+
+          aws lambda wait function-updated --function-name "$LAMBDA_FUNCTION"
+          echo "Lambda updated successfully."

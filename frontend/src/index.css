@@ -42,14 +42,20 @@ select {
 }
 
 input.date-filter-input {
-  display: flex;
-  align-items: center;
+  display: block;
   width: 100%;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  -webkit-appearance: none;
-  appearance: none;
+}
+
+@media (pointer: coarse) {
+  input.date-filter-input {
+    display: flex;
+    align-items: center;
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 button {

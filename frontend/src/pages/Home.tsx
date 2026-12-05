@@ -746,7 +746,8 @@ export default function Home({
 
       if (result.length === 0) {
         setError(
-          'No briefings are available for the selected dates.',
+          // 'No briefings are available for the selected dates.',
+          'Please select dates between October 1 and 31 as only these dates have market research data available.',
         );
       }
 

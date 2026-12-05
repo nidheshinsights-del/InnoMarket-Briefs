@@ -41,6 +41,16 @@ select {
   font: inherit;
 }
 
+input.date-filter-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 button {
   -webkit-tap-highlight-color: transparent;
 }

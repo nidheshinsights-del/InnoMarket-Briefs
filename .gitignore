@@ -21,6 +21,9 @@ node_modules/
 dist/
 target/
 
+# Maintained in the standalone InnoMarket-Briefs-Daily-Analytics repository
+/daily-analytics/
+
 # Logs
 *.log
 
@@ -33,4 +36,3 @@ market-briefings-storage/
 # OAuth and access tokens
 **/.access-token
 **/google-refresh-token.txt
-

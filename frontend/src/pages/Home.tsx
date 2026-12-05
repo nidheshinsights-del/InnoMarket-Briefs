@@ -1139,9 +1139,12 @@ export default function Home({
                     )
                   }
                   className="
+                    block
                     mt-1.5
                     h-11
+                    min-w-0
                     w-full
+                    max-w-full
                     rounded-xl
                     border
                     border-[#334155]
@@ -1182,9 +1185,12 @@ export default function Home({
                     )
                   }
                   className="
+                    block
                     mt-1.5
                     h-11
+                    min-w-0
                     w-full
+                    max-w-full
                     rounded-xl
                     border
                     border-[#334155]

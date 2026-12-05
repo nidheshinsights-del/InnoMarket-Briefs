@@ -386,6 +386,99 @@ function PostCard({
           </div>
         )}
 
+        {/* Previous image */}
+        {hasMultiple && (
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={previousImage}
+            disabled={safeIndex === 0}
+            className="
+              absolute
+              left-3
+              top-1/2
+              z-30
+              flex
+              h-10
+              w-10
+              -translate-y-1/2
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/10
+              bg-black/60
+              text-white
+              backdrop-blur-sm
+              transition
+              hover:bg-black/80
+              disabled:cursor-not-allowed
+              disabled:opacity-30
+            "
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        )}
+
+        {/* Next image */}
+        {hasMultiple && (
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={nextImage}
+            disabled={
+              safeIndex ===
+              imageCount - 1
+            }
+            className="
+              absolute
+              right-3
+              top-1/2
+              z-30
+              flex
+              h-10
+              w-10
+              -translate-y-1/2
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/10
+              bg-black/60
+              text-white
+              backdrop-blur-sm
+              transition
+              hover:bg-black/80
+              disabled:cursor-not-allowed
+              disabled:opacity-30
+            "
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        )}
+
         {/* Pagination dots */}
         {hasMultiple && (
           <div

@@ -1140,7 +1140,6 @@ export default function Home({
                   }
                   className="
                     date-filter-input
-                    block
                     mt-1.5
                     h-11
                     min-w-0
@@ -1151,7 +1150,7 @@ export default function Home({
                     border-[#334155]
                     bg-[#1f2937]
                     px-3
-                    text-sm
+                    text-base
                     text-white
                     outline-none
                     [color-scheme:dark]
@@ -1187,7 +1186,6 @@ export default function Home({
                   }
                   className="
                     date-filter-input
-                    block
                     mt-1.5
                     h-11
                     min-w-0
@@ -1198,7 +1196,7 @@ export default function Home({
                     border-[#334155]
                     bg-[#1f2937]
                     px-3
-                    text-sm
+                    text-base
                     text-white
                     outline-none
                     [color-scheme:dark]

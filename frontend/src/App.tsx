@@ -23,6 +23,8 @@ import Store from './pages/Store';
 import Settings from './pages/Settings';
 import TransactionHistory from './pages/TransactionHistory';
 
+import Disclaimer from './components/Disclaimer';
+
 import {
   confirmPayment,
 } from './api/payment';
@@ -338,6 +340,8 @@ function ThemedApplication() {
         `}
       >
         <Application />
+
+        <Disclaimer />
       </div>
     </div>
   );

@@ -9,6 +9,8 @@ import {
   type CheckoutParams,
 } from './checkoutParams';
 
+import Disclaimer from './Disclaimer';
+
 interface RazorpaySuccessResponse {
   razorpay_payment_id?: string;
   razorpay_order_id?: string;
@@ -487,6 +489,8 @@ export default function Checkout() {
             UPI credentials.
           </p>
         </div>
+
+        <Disclaimer />
       </div>
     </main>
   );

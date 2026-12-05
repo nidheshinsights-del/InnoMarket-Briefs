@@ -1,4 +1,5 @@
 import { buildAppReturnUrl } from './checkoutParams';
+import Disclaimer from './Disclaimer';
 
 export default function Success() {
   const params = new URLSearchParams(window.location.search);
@@ -121,6 +122,8 @@ export default function Success() {
             contact support.
           </p>
         </div>
+
+        <Disclaimer />
       </div>
     </main>
   );

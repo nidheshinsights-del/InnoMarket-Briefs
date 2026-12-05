@@ -1,4 +1,4 @@
-const DISCLAIMER_TEXT =
+export const DISCLAIMER_TEXT =
   'All content published on this website is provided solely for educational and informational purposes. It consists of news and factual reporting only. Nothing herein constitutes investment advice, a recommendation, or speculative opinion.';
 
 export default function Disclaimer() {

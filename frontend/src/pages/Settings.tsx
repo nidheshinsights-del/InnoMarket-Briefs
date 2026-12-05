@@ -22,6 +22,10 @@ import {
   changePassword,
 } from '../auth/authService';
 
+import {
+  DISCLAIMER_TEXT,
+} from '../components/Disclaimer';
+
 interface SettingsProps {
   onBack: () => void;
   onLogout: () => void;
@@ -721,6 +725,35 @@ export default function Settings({
                 terms of service before using the
                 service.
               </p>
+
+              <div
+                className="
+                  mt-4
+                  rounded-2xl
+                  border
+                  border-gray-200
+                  bg-gray-50
+                  p-4
+                  dark:border-gray-800
+                  dark:bg-gray-800/50
+                "
+              >
+                <p className="text-sm font-semibold">
+                  Disclaimer
+                </p>
+
+                <p
+                  className="
+                    mt-1
+                    text-sm
+                    leading-6
+                    text-gray-500
+                    dark:text-gray-400
+                  "
+                >
+                  {DISCLAIMER_TEXT}
+                </p>
+              </div>
             </div>
           )}
 
@@ -931,6 +964,34 @@ export default function Settings({
                 Advancing financial intelligence
                 through data, technology, and
                 expertise.
+              </p>
+            </div>
+
+            <div
+              className="
+                rounded-2xl
+                border
+                border-gray-200
+                bg-gray-50
+                p-4
+                dark:border-gray-800
+                dark:bg-gray-800/50
+              "
+            >
+              <p className="text-sm font-semibold">
+                Disclaimer
+              </p>
+
+              <p
+                className="
+                  mt-1
+                  text-sm
+                  leading-6
+                  text-gray-500
+                  dark:text-gray-400
+                "
+              >
+                {DISCLAIMER_TEXT}
               </p>
             </div>
 

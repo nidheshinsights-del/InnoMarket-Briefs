@@ -205,40 +205,18 @@ export default function Login({
 
             {/* Password */}
             <div>
-              <div
+              <label
+                htmlFor="login-password"
                 className="
                   mb-2.5
-                  flex
-                  items-center
-                  justify-between
+                  block
+                  text-[13px]
+                  font-semibold
+                  text-gray-300
                 "
               >
-                <label
-                  htmlFor="login-password"
-                  className="
-                    block
-                    text-[13px]
-                    font-semibold
-                    text-gray-300
-                  "
-                >
-                  Password
-                </label>
-
-                <button
-                  type="button"
-                  onClick={onForgotPassword}
-                  className="
-                    text-[13px]
-                    font-semibold
-                    text-blue-500
-                    transition
-                    hover:text-blue-400
-                  "
-                >
-                  Forgot password?
-                </button>
-              </div>
+                Password
+              </label>
 
               <div className="relative">
                 <Lock
@@ -286,6 +264,22 @@ export default function Login({
                     focus:ring-blue-500/10
                   "
                 />
+              </div>
+
+              <div className="mt-3 flex justify-end">
+                <button
+                  type="button"
+                  onClick={onForgotPassword}
+                  className="
+                    text-[13px]
+                    font-semibold
+                    text-blue-500
+                    transition
+                    hover:text-blue-400
+                  "
+                >
+                  Forgot password?
+                </button>
               </div>
             </div>
 

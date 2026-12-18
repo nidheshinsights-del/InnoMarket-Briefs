@@ -17,6 +17,7 @@ import {
 
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import ForgotPassword from './pages/ForgotPassword';
 import Home from './pages/Home';
 import Profile from './pages/Profile';
 import Store from './pages/Store';
@@ -32,6 +33,7 @@ import {
 type Screen =
   | 'login'
   | 'signup'
+  | 'forgot-password'
   | 'home'
   | 'profile'
   | 'store'
@@ -183,6 +185,16 @@ function Application() {
       );
     }
 
+    if (screen === 'forgot-password') {
+      return (
+        <ForgotPassword
+          onBack={() =>
+            setScreen('login')
+          }
+        />
+      );
+    }
+
     return (
       <Login
         onSuccess={() => {
@@ -191,6 +203,9 @@ function Application() {
         }}
         onSignup={() =>
           setScreen('signup')
+        }
+        onForgotPassword={() =>
+          setScreen('forgot-password')
         }
       />
     );

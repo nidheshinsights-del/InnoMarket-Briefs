@@ -12,11 +12,13 @@ import { useAuth } from '../auth/AuthContext';
 interface LoginProps {
   onSuccess: () => void;
   onSignup: () => void;
+  onForgotPassword: () => void;
 }
 
 export default function Login({
   onSuccess,
   onSignup,
+  onForgotPassword,
 }: LoginProps) {
   const {
     login,
@@ -203,18 +205,40 @@ export default function Login({
 
             {/* Password */}
             <div>
-              <label
-                htmlFor="login-password"
+              <div
                 className="
                   mb-2.5
-                  block
-                  text-[13px]
-                  font-semibold
-                  text-gray-300
+                  flex
+                  items-center
+                  justify-between
                 "
               >
-                Password
-              </label>
+                <label
+                  htmlFor="login-password"
+                  className="
+                    block
+                    text-[13px]
+                    font-semibold
+                    text-gray-300
+                  "
+                >
+                  Password
+                </label>
+
+                <button
+                  type="button"
+                  onClick={onForgotPassword}
+                  className="
+                    text-[13px]
+                    font-semibold
+                    text-blue-500
+                    transition
+                    hover:text-blue-400
+                  "
+                >
+                  Forgot password?
+                </button>
+              </div>
 
               <div className="relative">
                 <Lock

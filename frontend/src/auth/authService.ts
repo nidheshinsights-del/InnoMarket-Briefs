@@ -194,6 +194,50 @@ export function resendConfirmationCode(
   });
 }
 
+export function requestPasswordReset(
+  email: string,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const user = new CognitoUser({
+      Username: email,
+      Pool: getUserPool(),
+    });
+
+    user.forgotPassword({
+      onSuccess: () => {
+        resolve();
+      },
+
+      onFailure: (error) => {
+        reject(error);
+      },
+    });
+  });
+}
+
+export function confirmPasswordReset(
+  email: string,
+  code: string,
+  newPassword: string,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const user = new CognitoUser({
+      Username: email,
+      Pool: getUserPool(),
+    });
+
+    user.confirmPassword(code, newPassword, {
+      onSuccess: () => {
+        resolve();
+      },
+
+      onFailure: (error) => {
+        reject(error);
+      },
+    });
+  });
+}
+
 export function getCurrentUser():
   | CognitoUser
   | null {

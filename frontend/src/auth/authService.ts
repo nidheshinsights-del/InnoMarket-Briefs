@@ -41,6 +41,66 @@ function getUserPool(): CognitoUserPool {
   return cachedUserPool;
 }
 
+/*
+ * Cognito's raw password-policy errors are terse (e.g. "Password not
+ * long enough") and never mention the maximum length. Surface the full
+ * policy instead so users can fix the issue in a single attempt.
+ */
+export const PASSWORD_POLICY_MESSAGE =
+  'Password did not conform with policy: At least 8 characters long ' +
+  '(maximum 256 characters), including at least one uppercase letter, ' +
+  'one lowercase letter, and one number. Special characters are optional.';
+
+/*
+ * Normalise Cognito error objects into a user-friendly message, keeping
+ * the raw text for anything we do not specifically map.
+ */
+export function formatAuthError(
+  error: unknown,
+  fallback: string,
+): string {
+  const err = error as {
+    code?: string;
+    name?: string;
+    message?: string;
+  };
+
+  const code = err?.code || err?.name || '';
+
+  const message =
+    typeof err?.message === 'string' ? err.message : '';
+
+  if (
+    code === 'InvalidPasswordException' ||
+    /did not conform with policy|password not long enough/i.test(
+      message,
+    )
+  ) {
+    return PASSWORD_POLICY_MESSAGE;
+  }
+
+  if (code === 'CodeMismatchException') {
+    return 'Invalid verification code. Please check and try again.';
+  }
+
+  if (code === 'ExpiredCodeException') {
+    return 'This verification code has expired. Please request a new one.';
+  }
+
+  if (
+    code === 'LimitExceededException' ||
+    code === 'TooManyRequestsException'
+  ) {
+    return 'Too many attempts. Please wait a moment and try again.';
+  }
+
+  if (code === 'NotAuthorizedException') {
+    return 'Incorrect password. Please try again.';
+  }
+
+  return message || fallback;
+}
+
 export function signIn(
   email: string,
   password: string,

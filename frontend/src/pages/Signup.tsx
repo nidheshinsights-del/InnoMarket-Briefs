@@ -16,6 +16,7 @@ import {
   signUp,
   confirmSignUp,
   resendConfirmationCode,
+  formatAuthError,
 } from '../auth/authService';
 
 interface SignupProps {
@@ -147,9 +148,10 @@ export default function Signup({
       }
 
       setError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to create account.',
+        formatAuthError(
+          error,
+          'Unable to create account.',
+        ),
       );
     } finally {
       setLoading(false);

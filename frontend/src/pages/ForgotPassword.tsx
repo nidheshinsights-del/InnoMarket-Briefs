@@ -14,6 +14,7 @@ import {
 import {
   requestPasswordReset,
   confirmPasswordReset,
+  formatAuthError,
 } from '../auth/authService';
 
 interface ForgotPasswordProps {
@@ -140,9 +141,10 @@ export default function ForgotPassword({
       setStep('done');
     } catch (error: unknown) {
       setError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to reset password. Please check the code and try again.',
+        formatAuthError(
+          error,
+          'Unable to reset password. Please check the code and try again.',
+        ),
       );
     } finally {
       setResetting(false);

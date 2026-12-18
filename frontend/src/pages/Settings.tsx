@@ -20,6 +20,8 @@ import {
 
 import {
   changePassword,
+  formatAuthError,
+  PASSWORD_POLICY_MESSAGE,
 } from '../auth/authService';
 
 import {
@@ -241,7 +243,7 @@ export default function Settings({
     }
 
     if (newPassword.length < 8) {
-      setPwError('New password must be at least 8 characters.');
+      setPwError(PASSWORD_POLICY_MESSAGE);
       return;
     }
 
@@ -263,9 +265,7 @@ export default function Settings({
       setConfirmPassword('');
     } catch (err) {
       setPwError(
-        err instanceof Error
-          ? err.message
-          : 'Failed to change password.',
+        formatAuthError(err, 'Failed to change password.'),
       );
     } finally {
       setPwLoading(false);
@@ -406,7 +406,7 @@ export default function Settings({
                   dark:text-gray-400
                 "
               >
-                Password must be at least 8 characters long and contain letters and numbers.
+                Password must be 8 to 256 characters long and include at least one uppercase letter, one lowercase letter, and one number.
               </p>
             </div>
 

@@ -46,6 +46,11 @@ export default function Signup({
   ] = useState('');
 
   const [
+    confirmPassword,
+    setConfirmPassword,
+  ] = useState('');
+
+  const [
     code,
     setCode,
   ] = useState('');
@@ -87,6 +92,12 @@ export default function Signup({
 
     setError('');
     setResendStatus('');
+
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
     setLoading(true);
 
     const cleanEmail = email.trim();
@@ -867,6 +878,70 @@ export default function Signup({
                   value={password}
                   onChange={(event) =>
                     setPassword(event.target.value)
+                  }
+                  className="
+                    h-13
+                    w-full
+                    rounded-2xl
+                    border
+                    border-white/[0.08]
+                    bg-[#1f2a44]
+                    pl-11
+                    pr-4
+                    text-[14px]
+                    font-medium
+                    text-white
+                    outline-none
+                    transition
+                    duration-200
+                    placeholder:text-gray-500
+                    focus:border-blue-500
+                    focus:bg-[#24304c]
+                    focus:ring-4
+                    focus:ring-blue-500/10
+                  "
+                />
+              </div>
+            </div>
+
+            {/* Confirm Password */}
+            <div>
+              <label
+                htmlFor="signup-confirm-password"
+                className="
+                  mb-2
+                  block
+                  text-[13px]
+                  font-semibold
+                  text-gray-300
+                "
+              >
+                Confirm Password
+              </label>
+
+              <div className="relative">
+                <Lock
+                  size={18}
+                  strokeWidth={1.8}
+                  className="
+                    pointer-events-none
+                    absolute
+                    left-4
+                    top-1/2
+                    -translate-y-1/2
+                    text-gray-500
+                  "
+                />
+
+                <input
+                  id="signup-confirm-password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  placeholder="Re-enter your password"
+                  value={confirmPassword}
+                  onChange={(event) =>
+                    setConfirmPassword(event.target.value)
                   }
                   className="
                     h-13

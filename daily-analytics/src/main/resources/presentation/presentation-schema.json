@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Presentation title."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Short presentation subtitle."
+    },
+    "slides": {
+      "type": "array",
+      "description": "Ordered presentation slides.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slide_number": {
+            "type": "integer",
+            "description": "Sequential slide number starting at 1."
+          },
+          "slide_type": {
+            "type": "string",
+            "description": "Type of slide.",
+            "enum": [
+              "title",
+              "executive_summary",
+              "market_overview",
+              "index_performance",
+              "company_events",
+              "sector_analysis",
+              "macro_events",
+              "key_developments",
+              "risks",
+              "sources",
+              "conclusion"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Slide title."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Optional short subtitle or context."
+          },
+          "bullets": {
+            "type": "array",
+            "description": "Main factual points for the slide.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "array",
+            "description": "Structured items for event or company slides.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "headline",
+                "details",
+                "source"
+              ]
+            }
+          },
+          "sources": {
+            "type": "array",
+            "description": "Source URLs used on this slide.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "slide_number",
+          "slide_type",
+          "title",
+          "subtitle",
+          "bullets",
+          "items",
+          "sources"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "subtitle",
+    "slides"
+  ]
+}

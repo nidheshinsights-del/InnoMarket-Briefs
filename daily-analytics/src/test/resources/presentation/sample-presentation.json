@@ -1,0 +1,28 @@
+{
+  "index": "NIFTY-50",
+  "title": "NIFTY-50 Daily Market Briefing",
+  "subtitle": "Market developments and company news",
+  "slides": [
+    {
+      "slide_number": 1,
+      "slide_type": "overview",
+      "title": "NIFTY-50 Market Overview",
+      "subtitle": "Key developments",
+      "bullets": [
+        "Market activity remained significant.",
+        "Several constituent companies reported material developments."
+      ],
+      "items": [
+        {
+          "name": "Example Company",
+          "headline": "Material company development",
+          "details": "Details of the development.",
+          "source": "https://example.com/source"
+        }
+      ],
+      "sources": [
+        "https://example.com/source"
+      ]
+    }
+  ]
+}

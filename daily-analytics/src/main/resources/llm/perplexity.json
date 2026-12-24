@@ -1,0 +1,9 @@
+{
+  "model": "perplexity/sonar",
+  "input": "${PROMPT}",
+  "tools": [
+    {
+      "type": "web_search"
+    }
+  ]
+}

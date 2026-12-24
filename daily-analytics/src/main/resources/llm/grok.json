@@ -1,0 +1,9 @@
+{
+  "model": "grok-4.7",
+  "input": "${PROMPT}",
+  "tools": [
+    {
+      "type": "web_search"
+    }
+  ]
+}

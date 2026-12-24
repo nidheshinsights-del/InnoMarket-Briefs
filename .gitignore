@@ -21,9 +21,6 @@ node_modules/
 dist/
 target/
 
-# Maintained in the standalone InnoMarket-Briefs-Daily-Analytics repository
-/daily-analytics/
-
 # Logs
 *.log
 
